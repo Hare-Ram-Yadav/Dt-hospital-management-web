@@ -1,0 +1,97 @@
+<% layout('layout') %>
+
+    <div class="row justify-content-center animate slideIn">
+        <div class="col-md-8 col-lg-6">
+            <div class="mb-4">
+                <a href="/admin/bills" class="text-decoration-none text-muted">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Bills List
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 fw-bold text-primary">Create New Bill</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/admin/bills/create" method="POST">
+
+                        <!-- Patient Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Select Patient</label>
+                            <select class="form-select form-select-lg" name="patientId" required id="patientSelect">
+                                <option value="">-- Choose Patient --</option>
+                                <% if (patients && patients.length> 0) { %>
+                                    <% patients.forEach(p=> { %>
+                                        <option value="<%= p._id %>"
+                                            data-active-treatments="<%= JSON.stringify(p.registeredTreatments.map(t => t.treatmentName).join(', ')) %>">
+                                            <%= p.name %> (<%= p.email %>)
+                                        </option>
+                                        <% }) %>
+                                            <% } %>
+                            </select>
+                            <div class="form-text text-info" id="activeTreatmentsHelp">
+                                <i class="fas fa-info-circle me-1"></i> Select a patient to see their active treatments.
+                            </div>
+                        </div>
+
+                        <!-- Bill Details -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Amount (₹)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" name="amount" class="form-control" required placeholder="0.00"
+                                        min="0">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Bill Date</label>
+                                <input type="date" class="form-control"
+                                    value="<%= new Date().toISOString().split('T')[0] %>" disabled>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Description / Treatment Name</label>
+                            <input type="text" name="description" class="form-control"
+                                placeholder="e.g. Dental Cleaning, Consultation Fee">
+                        </div>
+
+                        <div class="alert alert-light border small text-muted">
+                            <div class="d-flex">
+                                <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                <div>
+                                    <strong>Tip:</strong> This bill will immediately appear in the patient's dashboard
+                                    under "My Bills".
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Generate Bill</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple script to show registered treatments hint
+        document.getElementById('patientSelect').addEventListener('change', function () {
+            const option = this.options[this.selectedIndex];
+            const treatments = option.getAttribute('data-active-treatments');
+            const helpText = document.getElementById('activeTreatmentsHelp');
+
+            if (treatments && treatments.length > 0) {
+                helpText.innerHTML = '<i class="fas fa-procedures me-1"></i> <strong>Active Treatments:</strong> ' + treatments;
+                helpText.className = 'form-text text-success';
+            } else if (this.value) {
+                helpText.innerHTML = 'No active treatments found for this patient.';
+                helpText.className = 'form-text text-muted';
+            } else {
+                helpText.innerHTML = '<i class="fas fa-info-circle me-1"></i> Select a patient to see their active treatments.';
+                helpText.className = 'form-text text-info';
+            }
+        });
+    </script>

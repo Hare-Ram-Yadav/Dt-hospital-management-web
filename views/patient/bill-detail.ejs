@@ -1,0 +1,169 @@
+<% layout('layout') %>
+
+    <div class="row mb-4 animate slideIn">
+        <div class="col-md-12">
+            <div
+                class="d-flex justify-content-between align-items-center bg-white p-4 rounded-3 shadow-sm border-start border-4 border-info">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Bill Details</h2>
+                    <p class="text-muted mb-0">Invoice #<%= bill.billNumber %>
+                    </p>
+                </div>
+                <div>
+                    <a href="/patient/bills" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Bills
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container fade-in" style="animation-delay: 0.1s;">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-0">
+                <div class="row g-0">
+                    <!-- Header Section -->
+                    <div class="col-12 bg-light p-4 border-bottom">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h5 class="fw-bold text-primary mb-1">
+                                    <%= process.env.HOSPITAL_NAME || 'Hospital Management System' %>
+                                </h5>
+                                <div class="text-muted small">
+                                    <%= process.env.HOSPITAL_ADDRESS || '123 Medical Street, Health City' %>
+                                </div>
+                                <div class="text-muted small">
+                                    <%= process.env.HOSPITAL_PHONE || '+1-800-CARE' %>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="h4 fw-bold mb-0">INVOICE</div>
+                                <div class="text-muted">Date: <%= new Date(bill.createdAt).toLocaleDateString() %>
+                                </div>
+                                <div class="mt-2">
+                                    <% if (bill.paymentStatus==='completed' || bill.paymentStatus==='success' ) { %>
+                                        <span
+                                            class="badge bg-success border border-success px-3 py-2 text-uppercase">Paid</span>
+                                        <% } else if (bill.paymentStatus==='processing' ) { %>
+                                            <span
+                                                class="badge bg-info border border-info px-3 py-2 text-uppercase">Processing</span>
+                                            <% } else { %>
+                                                <span
+                                                    class="badge bg-warning text-dark border border-warning px-3 py-2 text-uppercase">Unpaid</span>
+                                                <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient & Doctor Info -->
+                    <div class="col-12 p-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted small fw-bold mb-3">Bill To:</h6>
+                                <h5 class="fw-bold">
+                                    <%= bill.patientId.name %>
+                                </h5>
+                                <div class="text-muted">
+                                    <%= bill.patientId.email %>
+                                </div>
+                                <div class="text-muted">
+                                    <%= bill.patientId.phone %>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                                <h6 class="text-uppercase text-muted small fw-bold mb-3">Attending Doctor:</h6>
+                                <% if (bill.doctorId) { %>
+                                    <h5 class="fw-bold">Dr. <%= bill.doctorId.name %>
+                                    </h5>
+                                    <div class="text-muted">
+                                        <%= bill.doctorId.specialization || 'General Physician' %>
+                                    </div>
+                                    <% } else { %>
+                                        <h5 class="fw-bold">General Hospital Services</h5>
+                                        <% } %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Line Items -->
+                    <div class="col-12 p-4">
+                        <table class="table table-borderless">
+                            <thead class="bg-light text-secondary text-uppercase small">
+                                <tr>
+                                    <th>Description</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (bill.treatments && bill.treatments.length> 0) { %>
+                                    <% bill.treatments.forEach(t=> { %>
+                                        <tr>
+                                            <td>
+                                                <div class="fw-bold">
+                                                    <%= t.treatmentName %>
+                                                </div>
+                                                <div class="small text-muted">
+                                                    <%= t.description %>
+                                                </div>
+                                            </td>
+                                            <td class="text-end">₹<%= t.charge %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } %>
+
+                                                <!-- Main Description Item -->
+                                                <tr>
+                                                    <td>
+                                                        <div class="fw-bold">
+                                                            <%= bill.description || 'Medical Charges' %>
+                                                        </div>
+                                                        <% if (bill.notes) { %>
+                                                            <div class="small text-muted">
+                                                                <%= bill.notes %>
+                                                            </div>
+                                                            <% } %>
+                                                    </td>
+                                                    <td class="text-end">₹<%= bill.treatments && bill.treatments.length>
+                                                            0 ? (bill.totalAmount - bill.treatments.reduce((sum, t) =>
+                                                            sum + t.charge, 0)) : bill.totalAmount %></td>
+                                                </tr>
+                            </tbody>
+                            <tfoot class="border-top">
+                                <tr>
+                                    <td class="text-end pt-3">Subtotal</td>
+                                    <td class="text-end pt-3">₹<%= bill.totalAmount %>
+                                    </td>
+                                </tr>
+                                <% if (bill.discountAmount> 0) { %>
+                                    <tr>
+                                        <td class="text-end text-success">Discount</td>
+                                        <td class="text-end text-success">-₹<%= bill.discountAmount %>
+                                        </td>
+                                    </tr>
+                                    <% } %>
+                                        <tr>
+                                            <td class="text-end pt-3 h5 fw-bold">Total</td>
+                                            <td class="text-end pt-3 h5 fw-bold text-primary">₹<%= bill.finalAmount %>
+                                            </td>
+                                        </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="col-12 p-4 bg-light border-top text-end">
+                        <a href="javascript:window.print()" class="btn btn-outline-secondary me-2">
+                            <i class="fas fa-print me-1"></i> Print
+                        </a>
+                        <% if (bill.paymentStatus==='pending' ) { %>
+                            <a href="/patient/payment/<%= bill._id %>" class="btn btn-success px-4 shadow-sm">
+                                <i class="fas fa-credit-card me-2"></i> Pay Now
+                            </a>
+                            <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

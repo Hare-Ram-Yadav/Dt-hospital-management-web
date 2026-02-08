@@ -1,0 +1,63 @@
+<% layout('layout') %>
+
+    <div class="row mb-4 animate slideIn">
+        <div class="col-md-12">
+            <div
+                class="d-flex justify-content-between align-items-center bg-white p-4 rounded-3 shadow-sm border-start border-4 border-success">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Dr. <%= user.name %>
+                    </h2>
+                    <p class="text-muted mb-0">Doctor Dashboard</p>
+                </div>
+                <div class="text-end">
+                    <div class="d-none d-md-block mb-3">
+                        <p class="mb-0 text-muted small"><i class="fas fa-clock me-1"></i> Shift Status</p>
+                        <span class="badge bg-success rounded-pill px-3">Active</span>
+                    </div>
+                    <a href="/auth/logout" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5 fade-in" style="animation-delay: 0.1s;">
+        <div class="col-md-6 col-lg-4">
+            <div class="card card-dashboard border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3 text-primary">
+                        <i class="fas fa-user-injured fa-3x"></i>
+                    </div>
+                    <h5 class="fw-bold">My Patients</h5>
+                    <p class="text-muted small">View active patients and history</p>
+                    <a href="/doctor/patients" class="btn btn-outline-primary btn-sm stretched-link">View List</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card card-dashboard border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3 text-warning">
+                        <i class="fas fa-calendar-check fa-3x"></i>
+                    </div>
+                    <h5 class="fw-bold">Appointments</h5>
+                    <p class="text-muted small">Manage your daily schedule</p>
+                    <a href="/doctor/appointments" class="btn btn-outline-warning btn-sm stretched-link">Check
+                        Schedule</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card card-dashboard border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3 text-info">
+                        <i class="fas fa-file-prescription fa-3x"></i>
+                    </div>
+                    <h5 class="fw-bold">Prescriptions</h5>
+                    <p class="text-muted small">Issue new prescriptions</p>
+                    <a href="/doctor/prescriptions" class="btn btn-outline-info btn-sm stretched-link">Create New</a>
+                </div>
+            </div>
+        </div>
+    </div>

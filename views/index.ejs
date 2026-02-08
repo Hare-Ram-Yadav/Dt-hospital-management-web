@@ -1,0 +1,81 @@
+<% layout('layout') %>
+
+    <!-- Hero Section -->
+    <section class="hero text-center py-5 mb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold text-secondary mb-3 animate slideIn">Modern Healthcare Management</h1>
+                    <p class="lead text-muted mb-4 fade-in" style="animation-delay: 0.2s;">Streamline your hospital
+                        operations, manage patients effectively, and simplify billing with our advanced digital
+                        solution.</p>
+                    <div class="d-flex gap-3 justify-content-center fade-in" style="animation-delay: 0.4s;">
+                        <% if (!user) { %>
+                            <a href="/auth/register" class="btn btn-primary btn-lg shadow-sm">Get Started</a>
+                            <a href="/auth/login" class="btn btn-outline-primary btn-lg">Login</a>
+                            <% } else { %>
+                                <a href="/<%= user.role %>/dashboard" class="btn btn-primary btn-lg shadow-sm">Go to
+                                    Dashboard</a>
+                                <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features py-5 bg-white rounded-3 shadow-sm mb-5">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <a href="/auth/login?role=patient" class="text-decoration-none text-dark">
+                        <div class="p-3 feature-card h-100 rounded-3"
+                            style="transition: all 0.3s ease; cursor: pointer;">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-primary-custom text-white rounded-circle mb-3"
+                                style="width: 64px; height: 64px;">
+                                <i class="fas fa-user-injured fa-lg"></i>
+                            </div>
+                            <h3 class="h5 fw-bold">Patient Care</h3>
+                            <p class="text-muted">Easy registration, appointment scheduling, and treatment history
+                                tracking.
+                            </p>
+                            <small class="text-primary fw-bold">Click to Login/Register →</small>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/auth/login?role=doctor" class="text-decoration-none text-dark">
+                        <div class="p-3 feature-card h-100 rounded-3"
+                            style="transition: all 0.3s ease; cursor: pointer;">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-primary-custom text-white rounded-circle mb-3"
+                                style="width: 64px; height: 64px;">
+                                <i class="fas fa-user-md fa-lg"></i>
+                            </div>
+                            <h3 class="h5 fw-bold">Doctor Portal</h3>
+                            <p class="text-muted">Manage prescriptions, view patient records, and update treatment plans
+                                seamlessly.</p>
+                            <small class="text-success fw-bold">Click to Login →</small>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-primary-custom text-white rounded-circle mb-3"
+                            style="width: 64px; height: 64px;">
+                            <i class="fas fa-file-invoice-dollar fa-lg"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Smart Billing</h3>
+                        <p class="text-muted">Automated invoicing, secure payments, and transparent financial records.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+        }
+    </style>

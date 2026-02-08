@@ -1,0 +1,137 @@
+<% layout('layout') %>
+
+    <div class="row mb-4 animate slideIn">
+        <div class="col-md-12">
+            <div
+                class="d-flex justify-content-between align-items-center bg-white p-4 rounded-3 shadow-sm border-start border-4 border-primary">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">My Appointments</h2>
+                    <p class="text-muted mb-0">Schedule and manage your doctor visits</p>
+                </div>
+                <div>
+                    <a href="/patient/dashboard" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Booking Form -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <i class="fas fa-calendar-plus me-1"></i> Book Appointment
+                </div>
+                <div class="card-body">
+                    <form action="/patient/appointments" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Select Doctor</label>
+                            <select name="doctorId" class="form-select" required>
+                                <option value="">-- Choose Doctor --</option>
+                                <% if (doctors) { %>
+                                    <% doctors.forEach(d=> { %>
+                                        <option value="<%= d._id %>">Dr. <%= d.name %> (<%= d.specialization %>)
+                                        </option>
+                                        <% }) %>
+                                            <% } %>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" name="date" class="form-control" required
+                                min="<%= new Date().toISOString().split('T')[0] %>">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Time</label>
+                            <input type="time" name="time" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select name="type" class="form-select">
+                                <option value="Consultation">Consultation</option>
+                                <option value="Follow-up">Follow-up</option>
+                                <option value="Routine Checkup">Routine Checkup</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Reason / Symptoms</label>
+                            <textarea name="reason" class="form-control" rows="3"
+                                placeholder="Describe your symptoms..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointment List -->
+        <div class="col-md-8 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light fw-bold">Appointment History</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Date & Time</th>
+                                    <th>Doctor</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (appointments && appointments.length> 0) { %>
+                                    <% appointments.forEach(app=> { %>
+                                        <tr>
+                                            <td class="ps-4">
+                                                <div class="fw-bold">
+                                                    <%= new Date(app.date).toLocaleDateString() %>
+                                                </div>
+                                                <div class="small text-muted">
+                                                    <%= app.time %>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <% if (app.doctorId) { %>
+                                                    <div class="fw-bold">Dr. <%= app.doctorId.name %>
+                                                    </div>
+                                                    <div class="small text-muted">
+                                                        <%= app.doctorId.specialization %>
+                                                    </div>
+                                                    <% } else { %>
+                                                        <span class="text-muted">Doctor unavailable</span>
+                                                        <% } %>
+                                            </td>
+                                            <td><span class="badge bg-light text-dark border">
+                                                    <%= app.type %>
+                                                </span></td>
+                                            <td>
+                                                <% if (app.status==='confirmed' ) { %>
+                                                    <span class="badge bg-success rounded-pill px-3">Confirmed</span>
+                                                    <% } else if (app.status==='cancelled' ) { %>
+                                                        <span class="badge bg-danger rounded-pill px-3">Cancelled</span>
+                                                        <% } else if (app.status==='completed' ) { %>
+                                                            <span
+                                                                class="badge bg-secondary rounded-pill px-3">Completed</span>
+                                                            <% } else { %>
+                                                                <span
+                                                                    class="badge bg-warning text-dark rounded-pill px-3">Pending</span>
+                                                                <% } %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <tr>
+                                                    <td colspan="4" class="text-center py-5 text-muted">No appointments
+                                                        found.</td>
+                                                </tr>
+                                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

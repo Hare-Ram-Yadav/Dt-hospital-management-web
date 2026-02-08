@@ -1,0 +1,111 @@
+<% layout('layout') %>
+
+  <div class="row mb-4 animate slideIn">
+    <div class="col-md-12">
+      <div
+        class="d-flex justify-content-between align-items-center bg-white p-4 rounded-3 shadow-sm border-start border-4 border-primary">
+        <div>
+          <h2 class="h3 fw-bold mb-1">My Treatments</h2>
+          <p class="text-muted mb-0">View your history and register for new treatments</p>
+        </div>
+        <div>
+          <a href="/patient/dashboard" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 fade-in" style="animation-delay: 0.1s;">
+    <!-- My Registered Treatments Section -->
+    <div class="col-12">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+          <h5 class="mb-0 fw-bold text-secondary">Registered Treatments</h5>
+        </div>
+        <div class="card-body">
+          <% if (registeredTreatments && registeredTreatments.length> 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Treatment Name</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% registeredTreatments.forEach(function(reg) { %>
+                    <tr>
+                      <td class="fw-bold">
+                        <%= reg.treatmentName %>
+                      </td>
+                      <td>
+                        <%= new Date(reg.registrationDate).toLocaleDateString() %>
+                      </td>
+                      <td>
+                        <span
+                          class="badge bg-<%= reg.status === 'completed' ? 'success' : (reg.status === 'active' ? 'primary' : 'warning') %> rounded-pill px-3">
+                          <%= reg.status ? reg.status.charAt(0).toUpperCase() + reg.status.slice(1) : 'Pending' %>
+                        </span>
+                      </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+              </table>
+            </div>
+            <% } else { %>
+              <div class="text-center py-4 text-muted">
+                <i class="fas fa-notes-medical fa-3x mb-3 text-light"></i>
+                <p>You haven't registered for any treatments yet.</p>
+              </div>
+              <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Available Treatments Section -->
+    <div class="col-12">
+      <h5 class="fw-bold text-secondary mb-3">Available Treatments</h5>
+      <div class="row g-3">
+        <% if (treatments && treatments.length) { %>
+          <% treatments.forEach(function(t){ %>
+            <% const isRegistered=registeredTreatments && registeredTreatments.some(rt=> rt.treatmentId.toString() ===
+              t._id.toString()); %>
+              <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow transition-all">
+                  <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <h5 class="card-title fw-bold text-primary mb-0">
+                        <%= t.name %>
+                      </h5>
+                      <span class="badge bg-light text-dark border">₹<%= t.baseCharge %></span>
+                    </div>
+                    <p class="card-text text-muted small mb-4">
+                      <%= t.description || 'No description available.' %>
+                    </p>
+
+                    <% if (isRegistered) { %>
+                      <button class="btn btn-success w-100 disabled" disabled>
+                        <i class="fas fa-check me-2"></i> Registered
+                      </button>
+                      <% } else { %>
+                        <form action="/patient/register-treatment/<%= t._id %>" method="POST">
+                          <button class="btn btn-outline-primary w-100">
+                            Register Now
+                          </button>
+                        </form>
+                        <% } %>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+                <% } else { %>
+                  <div class="col-12">
+                    <p class="text-muted">No new treatments available at this time.</p>
+                  </div>
+                  <% } %>
+      </div>
+    </div>
+  </div>

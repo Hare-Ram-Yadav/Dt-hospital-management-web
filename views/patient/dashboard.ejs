@@ -1,0 +1,105 @@
+<% layout('layout') %>
+
+    <div class="row mb-4 animate slideIn">
+        <div class="col-md-12">
+            <div
+                class="d-flex justify-content-between align-items-center bg-white p-4 rounded-3 shadow-sm border-start border-4 border-primary">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Welcome back, <%= user.name %>!</h2>
+                    <p class="text-muted mb-0">Patient Dashboard</p>
+                </div>
+                <div class="text-end">
+                    <div class="d-none d-md-block mb-3">
+                        <p class="mb-0 text-muted small"><i class="far fa-calendar-alt me-1"></i> Today is</p>
+                        <h5 class="fw-bold">
+                            <%= new Date().toLocaleDateString('en-US', { weekday: 'long' , year: 'numeric' ,
+                                month: 'long' , day: 'numeric' }) %>
+                        </h5>
+                    </div>
+                    <a href="/auth/logout" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5 fade-in" style="animation-delay: 0.1s;">
+        <!-- Stats Card 1 -->
+        <div class="col-md-4">
+            <div class="card card-dashboard border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <p class="text-muted small fw-bold text-uppercase mb-1">My Treatments</p>
+                            <h3 class="fw-bold text-primary mb-0">Active</h3>
+                        </div>
+                        <div class="bg-primary-custom bg-opacity-10 p-2 rounded-3 text-white">
+                            <i class="fas fa-procedures fa-lg"></i>
+                        </div>
+                    </div>
+                    <a href="/patient/treatments" class="btn btn-sm btn-outline-primary w-100 mt-2">View History</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Card 2 -->
+        <div class="col-md-4">
+            <div class="card card-dashboard border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <p class="text-muted small fw-bold text-uppercase mb-1">Outstanding Bills</p>
+                            <h3 class="fw-bold text-danger mb-0">Action Req.</h3>
+                        </div>
+                        <div class="bg-danger bg-opacity-75 p-2 rounded-3 text-white">
+                            <i class="fas fa-file-invoice-dollar fa-lg"></i>
+                        </div>
+                    </div>
+                    <a href="/patient/bills" class="btn btn-sm btn-outline-danger w-100 mt-2">Pay Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Card 3 -->
+        <div class="col-md-4">
+            <div class="card card-dashboard border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <p class="text-muted small fw-bold text-uppercase mb-1">My Profile</p>
+                            <h3 class="fw-bold text-success mb-0">Update</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-75 p-2 rounded-3 text-white">
+                            <i class="fas fa-user-edit fa-lg"></i>
+                        </div>
+                    </div>
+                    <a href="/patient/profile" class="btn btn-sm btn-outline-success w-100 mt-2">Manage Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row fade-in" style="animation-delay: 0.2s;">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold text-secondary">Quick Access</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="/patient/treatments"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
+                            <span><i class="fas fa-notes-medical w-25px text-primary"></i> View Medical Records</span>
+                            <i class="fas fa-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="/patient/bills"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
+                            <span><i class="fas fa-credit-card w-25px text-warning"></i> View Pending Bills</span>
+                            <i class="fas fa-chevron-right text-muted small"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

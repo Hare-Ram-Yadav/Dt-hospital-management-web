@@ -1,0 +1,29 @@
+<% layout('layout') %>
+<div class="container mt-4">
+  <h2>My Bills</h2>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead><tr><th>Bill #</th><th>Doctor</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% if (bills && bills.length) { %>
+          <% bills.forEach(b => { %>
+            <tr>
+              <td><%= b.billNumber %></td>
+              <td><%= b.doctorId?.name || '—' %></td>
+              <td>₹<%= b.finalAmount %></td>
+              <td><%= b.paymentStatus %></td>
+              <td>
+                <a href="/patient/bills/<%= b._id %>" class="btn btn-sm btn-outline-primary">View</a>
+                <% if (b.paymentStatus === 'pending') { %>
+                  <a href="/patient/payment/<%= b._id %>" class="btn btn-sm btn-success">Pay</a>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="5">No bills found.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

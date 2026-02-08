@@ -1,0 +1,191 @@
+<% layout('layout') %>
+
+    <div class="row mb-4 animate slideIn">
+        <div class="col-md-12">
+            <div
+                class="d-flex justify-content-between align-items-center bg-white p-4 rounded-3 shadow-sm border-start border-4 border-primary">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">My Profile</h2>
+                    <p class="text-muted mb-0">Manage your personal information</p>
+                </div>
+                <div>
+                    <a href="/patient/dashboard" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row fade-in" style="animation-delay: 0.1s;">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold text-secondary">Personal Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/patient/profile?_method=PUT" method="POST">
+                        <div class="row g-3">
+                            <!-- Full Name -->
+                            <div class="col-md-6">
+                                <label for="name" class="form-label fw-semibold">Full Name <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="name" name="name"
+                                    value="<%= patient.name %>" required>
+                            </div>
+
+                            <!-- Email (Read-only) -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">Email Address</label>
+                                <input type="email" class="form-control" id="email" value="<%= patient.email %>"
+                                    readonly disabled>
+                                <small class="text-muted">Email cannot be changed</small>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label fw-semibold">Phone Number <span
+                                        class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="phone" name="phone"
+                                    value="<%= patient.phone %>" required>
+                            </div>
+
+                            <!-- Date of Birth (Read-only) -->
+                            <div class="col-md-6">
+                                <label for="dateOfBirth" class="form-label fw-semibold">Date of Birth</label>
+                                <input type="date" class="form-control" id="dateOfBirth"
+                                    value="<%= patient.dateOfBirth ? patient.dateOfBirth.toISOString().split('T')[0] : '' %>"
+                                    readonly disabled>
+                                <small class="text-muted">Date of birth cannot be changed</small>
+                            </div>
+
+                            <!-- Gender (Read-only) -->
+                            <div class="col-md-6">
+                                <label for="gender" class="form-label fw-semibold">Gender</label>
+                                <input type="text" class="form-control" id="gender" value="<%= patient.gender %>"
+                                    readonly disabled>
+                            </div>
+
+                            <!-- Blood Type -->
+                            <div class="col-md-6">
+                                <label for="bloodType" class="form-label fw-semibold">Blood Type</label>
+                                <select class="form-select" id="bloodType" name="bloodType">
+                                    <option value="">Select Blood Type</option>
+                                    <option value="A+" <%=patient.bloodType==='A+' ? 'selected' : '' %>>A+</option>
+                                    <option value="A-" <%=patient.bloodType==='A-' ? 'selected' : '' %>>A-</option>
+                                    <option value="B+" <%=patient.bloodType==='B+' ? 'selected' : '' %>>B+</option>
+                                    <option value="B-" <%=patient.bloodType==='B-' ? 'selected' : '' %>>B-</option>
+                                    <option value="AB+" <%=patient.bloodType==='AB+' ? 'selected' : '' %>>AB+</option>
+                                    <option value="AB-" <%=patient.bloodType==='AB-' ? 'selected' : '' %>>AB-</option>
+                                    <option value="O+" <%=patient.bloodType==='O+' ? 'selected' : '' %>>O+</option>
+                                    <option value="O-" <%=patient.bloodType==='O-' ? 'selected' : '' %>>O-</option>
+                                </select>
+                            </div>
+
+                            <!-- Address Section -->
+                            <div class="col-12">
+                                <hr class="my-3">
+                                <h6 class="fw-bold text-secondary mb-3">Address Information</h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="street" class="form-label fw-semibold">Street Address</label>
+                                <input type="text" class="form-control" id="street" name="address[street]"
+                                    value="<%= patient.address && patient.address.street ? patient.address.street : '' %>">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="city" class="form-label fw-semibold">City</label>
+                                <input type="text" class="form-control" id="city" name="address[city]"
+                                    value="<%= patient.address && patient.address.city ? patient.address.city : '' %>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="state" class="form-label fw-semibold">State</label>
+                                <input type="text" class="form-control" id="state" name="address[state]"
+                                    value="<%= patient.address && patient.address.state ? patient.address.state : '' %>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="zipCode" class="form-label fw-semibold">Zip Code</label>
+                                <input type="text" class="form-control" id="zipCode" name="address[zipCode]"
+                                    value="<%= patient.address && patient.address.zipCode ? patient.address.zipCode : '' %>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="country" class="form-label fw-semibold">Country</label>
+                                <input type="text" class="form-control" id="country" name="address[country]"
+                                    value="<%= patient.address && patient.address.country ? patient.address.country : '' %>">
+                            </div>
+
+                            <!-- Emergency Contact Section -->
+                            <div class="col-12">
+                                <hr class="my-3">
+                                <h6 class="fw-bold text-secondary mb-3">Emergency Contact</h6>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="emergencyName" class="form-label fw-semibold">Contact Name</label>
+                                <input type="text" class="form-control" id="emergencyName" name="emergencyContact[name]"
+                                    value="<%= patient.emergencyContact && patient.emergencyContact.name ? patient.emergencyContact.name : '' %>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="emergencyRelationship" class="form-label fw-semibold">Relationship</label>
+                                <input type="text" class="form-control" id="emergencyRelationship"
+                                    name="emergencyContact[relationship]"
+                                    value="<%= patient.emergencyContact && patient.emergencyContact.relationship ? patient.emergencyContact.relationship : '' %>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="emergencyPhone" class="form-label fw-semibold">Phone Number</label>
+                                <input type="tel" class="form-control" id="emergencyPhone"
+                                    name="emergencyContact[phone]"
+                                    value="<%= patient.emergencyContact && patient.emergencyContact.phone ? patient.emergencyContact.phone : '' %>">
+                            </div>
+
+                            <!-- Medical History Section -->
+                            <div class="col-12">
+                                <hr class="my-3">
+                                <h6 class="fw-bold text-secondary mb-3">Medical History</h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="allergies" class="form-label fw-semibold">Allergies</label>
+                                <textarea class="form-control" id="allergies" name="medicalHistory[allergies]" rows="3"
+                                    placeholder="List any allergies (comma-separated)"><%= patient.medicalHistory && patient.medicalHistory.allergies ? patient.medicalHistory.allergies.join(', ') : '' %></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="medications" class="form-label fw-semibold">Current Medications</label>
+                                <textarea class="form-control" id="medications" name="medicalHistory[medications]"
+                                    rows="3"
+                                    placeholder="List current medications (comma-separated)"><%= patient.medicalHistory && patient.medicalHistory.medications ? patient.medicalHistory.medications.join(', ') : '' %></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="pastIllnesses" class="form-label fw-semibold">Past Illnesses</label>
+                                <textarea class="form-control" id="pastIllnesses" name="medicalHistory[pastIllnesses]"
+                                    rows="3"
+                                    placeholder="List past illnesses (comma-separated)"><%= patient.medicalHistory && patient.medicalHistory.pastIllnesses ? patient.medicalHistory.pastIllnesses.join(', ') : '' %></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="surgeries" class="form-label fw-semibold">Past Surgeries</label>
+                                <textarea class="form-control" id="surgeries" name="medicalHistory[surgeries]" rows="3"
+                                    placeholder="List past surgeries (comma-separated)"><%= patient.medicalHistory && patient.medicalHistory.surgeries ? patient.medicalHistory.surgeries.join(', ') : '' %></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary px-5">
+                                    <i class="fas fa-save me-2"></i> Save Changes
+                                </button>
+                                <a href="/patient/dashboard" class="btn btn-outline-secondary px-4 ms-2">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

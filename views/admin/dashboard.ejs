@@ -1,0 +1,77 @@
+<% layout('layout') %>
+
+    <div class="row mb-4 animate slideIn">
+        <div class="col-md-12">
+            <div
+                class="d-flex justify-content-between align-items-center bg-white p-4 rounded-3 shadow-sm border-start border-4 border-danger">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Administrator Panel</h2>
+                    <p class="text-muted mb-0">System Overview</p>
+                </div>
+                <div class="text-end">
+                    <a href="/admin/settings" class="btn btn-light btn-sm me-2"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="/auth/logout" class="btn btn-outline-danger btn-sm"><i
+                            class="fas fa-sign-out-alt me-1"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4 fade-in" style="animation-delay: 0.1s;">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3 h-100">
+                <h6 class="text-muted text-uppercase small fw-bold">Total Patients</h6>
+                <h2 class="fw-bold text-primary mb-0">124</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3 h-100">
+                <h6 class="text-muted text-uppercase small fw-bold">Active Doctors</h6>
+                <h2 class="fw-bold text-success mb-0">12</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3 h-100">
+                <h6 class="text-muted text-uppercase small fw-bold">Today's Appts</h6>
+                <h2 class="fw-bold text-warning mb-0">34</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3 h-100">
+                <h6 class="text-muted text-uppercase small fw-bold">Revenue</h6>
+                <h2 class="fw-bold text-info mb-0">$2.4k</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 fade-in" style="animation-delay: 0.2s;">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-bold">User Management</div>
+                <div class="list-group list-group-flush">
+                    <a href="/admin/doctors" class="list-group-item list-group-item-action py-3">
+                        <i class="fas fa-user-md me-2 text-success"></i> Manage Doctors
+                    </a>
+                    <a href="/admin/patients" class="list-group-item list-group-item-action py-3">
+                        <i class="fas fa-users me-2 text-primary"></i> Manage Patients
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-bold">Financials</div>
+                <div class="list-group list-group-flush">
+                    <a href="/admin/payments" class="list-group-item list-group-item-action py-3">
+                        <i class="fas fa-credit-card me-2 text-success"></i> Manage Payments
+                    </a>
+                    <a href="/admin/bills" class="list-group-item list-group-item-action py-3">
+                        <i class="fas fa-file-invoice me-2 text-warning"></i> View All Bills
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action py-3 text-muted">
+                        <i class="fas fa-chart-line me-2 text-secondary"></i> Generate Reports (Coming Soon)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>

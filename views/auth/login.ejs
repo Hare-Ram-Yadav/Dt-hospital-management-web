@@ -1,0 +1,53 @@
+<% layout('layout') %>
+
+    <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow-lg border-0 rounded-lg animate slideIn">
+                <div class="card-header bg-white text-center border-0 pt-4">
+                    <div class="mb-3 text-<%= role === 'doctor' ? 'success' : 'primary' %>">
+                        <i class="fas fa-<%= role === 'doctor' ? 'user-md' : 'user-circle' %> fa-3x"></i>
+                    </div>
+                    <h3 class="fw-bold text-secondary">
+                        <%= role==='doctor' ? 'Doctor Login' : role==='patient' ? 'Patient Login' : 'Welcome Back' %>
+                    </h3>
+                    <p class="text-muted small">
+                        <%= role==='doctor' ? 'Access your doctor portal' : role==='patient'
+                            ? 'Access your patient portal' : 'Login to your account' %>
+                    </p>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/auth/login" method="post" class="needs-validation" novalidate>
+                        <div class="form-floating mb-3">
+                            <input type="email" name="email" class="form-control" id="email"
+                                placeholder="name@example.com" required>
+                            <label for="email">Email Address</label>
+                            <div class="invalid-feedback">
+                                Please provide a valid email.
+                            </div>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input type="password" name="password" class="form-control" id="password"
+                                placeholder="Password" required>
+                            <label for="password">Password</label>
+                            <div class="invalid-feedback">
+                                Please provide your password.
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-<%= role === 'doctor' ? 'success' : 'primary' %> btn-lg"
+                                type="submit">Log In</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center py-3 border-0 rounded-bottom">
+                    <% if (role==='doctor' ) { %>
+                        <p class="mb-0 text-muted small">Doctor accounts are managed by administrators.</p>
+                        <% } else { %>
+                            <p class="mb-0 text-muted small">Don't have an account? <a
+                                    href="/auth/register<%= role ? '?role=' + role : '' %>"
+                                    class="fw-bold text-primary">Register here</a></p>
+                            <% } %>
+                </div>
+            </div>
+        </div>
+    </div>

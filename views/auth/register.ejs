@@ -1,0 +1,144 @@
+<% layout('layout') %>
+
+    <div class="row justify-content-center align-items-center my-5">
+        <div class="col-md-8 col-lg-6">
+            <% if (role==='doctor' ) { %>
+                <!-- Doctor Registration Message -->
+                <div class="card shadow-lg border-0 rounded-lg animate slideIn">
+                    <div class="card-header bg-white text-center border-0 pt-4">
+                        <div class="mb-3 text-success">
+                            <i class="fas fa-user-md fa-3x"></i>
+                        </div>
+                        <h3 class="fw-bold text-secondary">Doctor Registration</h3>
+                        <p class="text-muted small">Professional Healthcare Provider Access</p>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <div class="alert alert-info border-0 shadow-sm">
+                            <i class="fas fa-info-circle fa-2x mb-3"></i>
+                            <h5 class="fw-bold">Doctor Accounts Require Admin Approval</h5>
+                            <p class="mb-0">For security and verification purposes, doctor accounts must be created by
+                                system administrators.</p>
+                        </div>
+                        <div class="mt-4 p-4 bg-light rounded-3">
+                            <h6 class="fw-bold mb-3">How to Get Doctor Access:</h6>
+                            <ol class="text-start">
+                                <li class="mb-2">Contact the hospital administrator</li>
+                                <li class="mb-2">Provide your credentials and registration number</li>
+                                <li class="mb-2">Wait for account creation confirmation</li>
+                                <li>Login with your provided credentials</li>
+                            </ol>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-muted small mb-2"><i class="fas fa-envelope me-2"></i>Admin Email:
+                                <strong>admin@hospital.com</strong>
+                            </p>
+                            <p class="text-muted small"><i class="fas fa-phone me-2"></i>Hospital Phone:
+                                <strong>+1-800-HOSPITAL</strong>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light text-center py-3 border-0 rounded-bottom">
+                        <p class="mb-0 text-muted small">Already have an account? <a href="/auth/login?role=doctor"
+                                class="fw-bold text-success">Login here</a></p>
+                    </div>
+                </div>
+                <% } else { %>
+                    <!-- Patient Registration Form -->
+                    <div class="card shadow-lg border-0 rounded-lg animate slideIn">
+                        <div class="card-header bg-white text-center border-0 pt-4">
+                            <h3 class="fw-bold text-secondary">
+                                <%= locals.role==='patient' ? 'Patient Registration' : 'Create Account' %>
+                            </h3>
+                            <p class="text-muted small">
+                                <%= locals.role==='patient' ? 'Join our patient care platform'
+                                    : 'Join our healthcare platform' %>
+                            </p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form action="/auth/register" method="post" class="needs-validation" novalidate>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="text" name="name" class="form-control" id="name"
+                                                placeholder="Full Name" required>
+                                            <label for="name">Full Name</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="email" name="email" class="form-control" id="email"
+                                                placeholder="name@example.com" required>
+                                            <label for="email">Email Address</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="tel" name="phone" class="form-control" id="phone"
+                                                placeholder="Phone" required>
+                                            <label for="phone">Phone Number</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="date" name="dateOfBirth" class="form-control" id="dateOfBirth"
+                                                placeholder="Date of Birth" required>
+                                            <label for="dateOfBirth">Date of Birth</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Gender</label>
+                                    <div class="d-flex gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="gender" id="genderMale"
+                                                value="Male" required>
+                                            <label class="form-check-label" for="genderMale">Male</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="gender" id="genderFemale"
+                                                value="Female" required>
+                                            <label class="form-check-label" for="genderFemale">Female</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="gender" id="genderOther"
+                                                value="Other" required>
+                                            <label class="form-check-label" for="genderOther">Other</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="password" name="password" class="form-control" id="password"
+                                                placeholder="Password" minlength="6" required>
+                                            <label for="password">Password</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="password" name="confirmPassword" class="form-control"
+                                                id="confirmPassword" placeholder="Confirm" minlength="6" required>
+                                            <label for="confirmPassword">Confirm Password</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary btn-lg" type="submit">Register</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-footer bg-light text-center py-3 border-0 rounded-bottom">
+                            <p class="mb-0 text-muted small">Already have an account? <a
+                                    href="/auth/login<%= role ? '?role=' + role : '' %>"
+                                    class="fw-bold text-primary">Login here</a></p>
+                        </div>
+                    </div>
+                    <% } %>
+        </div>
+    </div>
